@@ -1,3 +1,22 @@
+const cloudinary = require('../config/cloudinary');
+
+const uploadToCloudinary = (file) => {
+  return new Promise((resolve, reject) => {
+    const stream = cloudinary.uploader.upload_stream(
+      {
+        folder: 'campuskart',
+        resource_type: 'image'
+      },
+      (error, result) => {
+        if (error) return reject(error);
+        resolve(result.secure_url);
+      }
+    );
+
+    stream.end(file.buffer);
+  });
+};
+
 const Listing = require('../models/Listing');
 const User = require('../models/User');
 const PurchaseRequest = require('../models/PurchaseRequest');
@@ -20,7 +39,7 @@ const createListing = async (req, res) => {
       return res.status(400).json({ message: 'Image is required' });
     }
 
-    const imageUrl = `http://localhost:5000/uploads/${req.file.filename}`;
+    const imageUrl = await uploadToCloudinary(req.file);
 
     const listing = await Listing.create({
       title,
@@ -255,7 +274,7 @@ const updateListing = async (req, res) => {
     }
     
     if (req.file) {
-      listing.images = [`http://localhost:5000/uploads/${req.file.filename}`];
+      listing.images = [await uploadToCloudinary(req.file)];
     }
     
     const updatedListing = await listing.save();

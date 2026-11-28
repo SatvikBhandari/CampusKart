@@ -1,15 +1,18 @@
 const express = require('express');
 const path = require('path');
 const dotenv = require('dotenv');
+
 dotenv.config({ path: path.join(__dirname, '.env') });
+
 if (!process.env.JWT_SECRET) {
-  process.env.JWT_SECRET = 'supersecretjwtkeyforcampuskart';
+  throw new Error('JWT_SECRET is required');
 }
 
 const cors = require('cors');
 const mongoose = require('mongoose');
 const http = require('http');
 const { Server } = require('socket.io');
+
 const authRoutes = require('./routes/authRoutes');
 const listingRoutes = require('./routes/listingRoutes');
 const purchaseRoutes = require('./routes/purchaseRoutes');
@@ -19,20 +22,38 @@ const setupSocket = require('./socket/socketHandler');
 
 const app = express();
 const server = http.createServer(app);
+
+const FRONTEND_URL =
+  process.env.FRONTEND_URL || 'http://localhost:5173';
+
+// Socket.IO configuration
 const io = new Server(server, {
   cors: {
-    origin: '*',
+    origin: FRONTEND_URL,
     methods: ['GET', 'POST', 'PUT', 'DELETE']
   }
 });
 
-// Attach io to app so routes can broadcast if needed
+// Attach Socket.IO to Express
 app.set('io', io);
 
-app.use(cors());
+// Middleware
+app.use(cors({
+  origin: FRONTEND_URL
+}));
+
 app.use(express.json());
 
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+app.use('/uploads', express.static(
+  path.join(__dirname, 'uploads')
+));
+
+// Health check
+app.get('/', (req, res) => {
+  res.status(200).json({
+    message: 'CampusKart Backend is running'
+  });
+});
 
 // Routes
 app.use('/api/auth', authRoutes);
@@ -44,16 +65,24 @@ app.use('/api/reviews', reviewRoutes);
 // Setup Socket.IO
 setupSocket(io);
 
-// Connect to MongoDB
-const dbUri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/campuskart';
-mongoose.connect(dbUri)
-  .then(() => console.log('MongoDB Connected to', dbUri))
-  .catch(err => {
-    console.error('MongoDB connection failed:', err);
-  });
-
+// MongoDB configuration
+const dbUri = process.env.MONGODB_URI;
 const PORT = process.env.PORT || 5000;
 
-server.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+if (!dbUri) {
+  throw new Error('MONGODB_URI is required');
+}
+
+// Connect to MongoDB and start server
+mongoose.connect(dbUri)
+  .then(() => {
+    console.log('MongoDB Connected Successfully');
+
+    server.listen(PORT, '0.0.0.0', () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  })
+  .catch(err => {
+    console.error('MongoDB connection failed:', err.name);
+    process.exit(1);
+  });
