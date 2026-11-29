@@ -49,7 +49,7 @@ const Register = () => {
         
         <label>Hostel</label>
         <select name="hostel" value={formData.hostel} onChange={handleChange}>
-          {['A', 'B', 'C', 'D', 'H', 'J'].map(h => (
+          {['A', 'B', 'C', 'D', 'H', 'J', 'PG-1', 'PG-2', 'Q', 'E', 'G', 'N', 'I', 'FRF', 'FRG', 'K', 'L', 'M', 'O'].map(h => (
             <option key={h} value={h}>{h}</option>
           ))}
         </select>

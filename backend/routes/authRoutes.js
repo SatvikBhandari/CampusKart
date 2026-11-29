@@ -21,7 +21,7 @@ router.post('/register', async (req, res) => {
       return res.status(400).json({ message: 'User already exists' });
     }
 
-    const validHostels = ['A', 'B', 'C', 'D', 'H', 'J'];
+    const validHostels = ['A', 'B', 'C', 'D', 'H', 'J', 'PG-1', 'PG-2', 'Q', 'E', 'G', 'N', 'I', 'FRF', 'FRG', 'K', 'L', 'M', 'O'];
     if (!validHostels.includes(hostel)) {
       return res.status(400).json({ message: 'Invalid hostel selected' });
     }
@@ -103,9 +103,9 @@ router.put('/profile', protect, async (req, res) => {
       return res.status(400).json({ message: 'Name must be between 2 and 50 characters' });
     }
 
-    const validHostels = ['A', 'B', 'C', 'D', 'H', 'J'];
+    const validHostels = ['A', 'B', 'C', 'D', 'H', 'J', 'PG-1', 'PG-2', 'Q', 'E', 'G', 'N', 'I', 'FRF', 'FRG', 'K', 'L', 'M', 'O'];
     if (!hostel || !validHostels.includes(hostel)) {
-      return res.status(400).json({ message: 'Invalid hostel selected. Must be one of A, B, C, D, H, J' });
+      return res.status(400).json({ message: 'Please select a valid hostel' });
     }
 
     const user = await User.findById(req.user.id);

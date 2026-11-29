@@ -37,7 +37,7 @@ Defined in [`backend/models/User.js`](backend/models/User.js). Represents univer
 | `name` | `String` | Yes | — | Student's full name |
 | `email` | `String` | Yes | — | Thapar university email (`unique`, must end with `@thapar.edu`) |
 | `password` | `String` | Yes | — | Hashed password (via bcrypt) |
-| `hostel` | `String` | Yes | — | Assigned student hostel (`enum: ['A', 'B', 'C', 'D', 'H', 'J']`) |
+| `hostel` | `String` | Yes | — | Assigned student hostel (`enum: ['A', 'B', 'C', 'D', 'H', 'J', 'PG-1', 'PG-2', 'Q', 'E', 'G', 'N', 'I', 'FRF', 'FRG', 'K', 'L', 'M', 'O']`) |
 | `role` | `String` | No | `'student'` | User role (`enum: ['student']`) |
 | `sellerRating` | `Number` | No | `0` | Cumulative average rating received as a seller |
 | `sellerReviewCount` | `Number` | No | `0` | Total number of seller reviews received |
@@ -63,7 +63,7 @@ Defined in [`backend/models/Listing.js`](backend/models/Listing.js). Represents 
 | `condition` | `String` | Yes | — | `enum: ['New', 'Like New', 'Good', 'Fair']` |
 | `images` | `[String]` | No | `[]` | Array of image URLs/paths |
 | `seller` | `ObjectId` | Yes | — | Reference to `User` (`ref: 'User'`) |
-| `hostel` | `String` | Yes | — | Hostel of the listing (`enum: ['A', 'B', 'C', 'D', 'H', 'J']`) |
+| `hostel` | `String` | Yes | — | Hostel of the listing (`enum: ['A', 'B', 'C', 'D', 'H', 'J', 'PG-1', 'PG-2', 'Q', 'E', 'G', 'N', 'I', 'FRF', 'FRG', 'K', 'L', 'M', 'O']`) |
 | `status` | `String` | No | `'available'` | `enum: ['available', 'sold']` |
 | `isDeleted` | `Boolean` | No | `false` | Soft-delete flag (excludes item from marketplace) |
 | `createdAt` | `Date` | Auto | — | Creation timestamp |

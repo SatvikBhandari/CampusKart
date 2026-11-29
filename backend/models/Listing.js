@@ -45,7 +45,7 @@ const listingSchema = new mongoose.Schema({
   hostel: {
     type: String,
     required: true,
-    enum: ['A', 'B', 'C', 'D', 'H', 'J'],
+    enum: ['A', 'B', 'C', 'D', 'H', 'J', 'PG-1', 'PG-2', 'Q', 'E', 'G', 'N', 'I', 'FRF', 'FRG', 'K', 'L', 'M', 'O'],
   },
   status: {
     type: String,

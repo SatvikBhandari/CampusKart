@@ -13,7 +13,7 @@ const CATEGORIES = [
 ];
 
 const CONDITIONS = ['New', 'Like New', 'Good', 'Fair'];
-const HOSTELS = ['A', 'B', 'C', 'D', 'H', 'J'];
+const HOSTELS = ['A', 'B', 'C', 'D', 'H', 'J', 'PG-1', 'PG-2', 'Q', 'E', 'G', 'N', 'I', 'FRF', 'FRG', 'K', 'L', 'M', 'O'];
 
 const Profile = () => {
   const { user, updateUser, logout } = useContext(AuthContext);
